@@ -1,0 +1,7 @@
+exception_reason,exceptions,sla_breach_rate,failed_payment_rate,avg_processing_seconds,total_value,recommended_action
+Beneficiary name mismatch,101,1.0,0.0,196.1881188118812,75756.08,Improve confirmation-of-payee messaging and customer prompts
+Insufficient funds,94,0.9042553191489362,0.3829787234042553,152.25531914893617,78060.27,Improve pre-submission balance validation
+Sanctions screening,88,1.0,0.0,221.2840909090909,46873.88,Tune screening thresholds and queue prioritisation
+Technical retry,88,1.0,0.0,264.45454545454544,73303.31,Review platform retry logic and batch failure alerts
+Fraud review,61,1.0,0.0,314.78688524590166,56910.75,Separate fraud-review SLA and investigator capacity MI
+Sort code validation,60,0.6,0.35,131.28333333333333,63083.45,Strengthen sort-code validation before submission

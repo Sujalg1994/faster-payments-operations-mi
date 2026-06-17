@@ -1,0 +1,7 @@
+exception_reason,exceptions,sla_breach_rate,failed_payment_rate,avg_processing_seconds,total_value
+Beneficiary name mismatch,101,1.0,0.0,196.1881188118812,75756.08
+Insufficient funds,94,0.9042553191489362,0.3829787234042553,152.25531914893617,78060.27
+Sanctions screening,88,1.0,0.0,221.2840909090909,46873.88
+Technical retry,88,1.0,0.0,264.45454545454544,73303.31
+Fraud review,61,1.0,0.0,314.78688524590166,56910.75
+Sort code validation,60,0.6,0.35,131.28333333333333,63083.45
