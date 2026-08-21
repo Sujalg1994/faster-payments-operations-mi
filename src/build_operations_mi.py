@@ -8,6 +8,17 @@ PROCESSED_DIR = Path("data/processed")
 CHART_DIR = Path("dashboard/screenshots")
 
 
+def add_sla_flags(df):
+    """Return payment events with outcome-aware SLA pass and breach flags."""
+    assessed = df.copy()
+    completed_within_target = assessed["payment_status"].eq("Completed") & assessed[
+        "processing_seconds"
+    ].le(assessed["sla_target_seconds"])
+    assessed["sla_breach_flag"] = (~completed_within_target).astype(int)
+    assessed["sla_pass_flag"] = 1 - assessed["sla_breach_flag"]
+    return assessed
+
+
 def svg_bar_chart(df, label_col, value_col, title, output_path, value_format="{:.1%}"):
     width = 940
     height = 500
@@ -45,8 +56,7 @@ def main():
     df = pd.read_csv(RAW_PATH, parse_dates=["initiated_datetime"])
     df["payment_date"] = df["initiated_datetime"].dt.date.astype(str)
     df["initiated_hour"] = df["initiated_datetime"].dt.hour
-    df["sla_breach_flag"] = (df["processing_seconds"] > df["sla_target_seconds"]).astype(int)
-    df["sla_pass_flag"] = 1 - df["sla_breach_flag"]
+    df = add_sla_flags(df)
     df["exception_category"] = df["exception_reason"].replace({"None": "No exception"})
 
     channel_summary = (
