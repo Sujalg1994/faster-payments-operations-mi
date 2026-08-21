@@ -3,7 +3,13 @@
 SELECT
   payment_channel,
   COUNT(*) AS payments,
-  AVG(CASE WHEN processing_seconds <= sla_target_seconds THEN 1 ELSE 0 END) AS sla_pass_rate,
+  AVG(
+    CASE
+      WHEN payment_status = 'Completed'
+        AND processing_seconds <= sla_target_seconds
+      THEN 1 ELSE 0
+    END
+  ) AS sla_pass_rate,
   AVG(exception_flag) AS exception_rate,
   AVG(failed_flag) AS failed_payment_rate,
   AVG(rework_flag) AS rework_rate,
@@ -17,7 +23,13 @@ ORDER BY sla_pass_rate ASC;
 SELECT
   exception_reason,
   COUNT(*) AS exception_count,
-  AVG(CASE WHEN processing_seconds > sla_target_seconds THEN 1 ELSE 0 END) AS sla_breach_rate,
+  AVG(
+    CASE
+      WHEN payment_status = 'Completed'
+        AND processing_seconds <= sla_target_seconds
+      THEN 0 ELSE 1
+    END
+  ) AS sla_breach_rate,
   AVG(failed_flag) AS failed_payment_rate,
   AVG(processing_seconds) AS avg_processing_seconds,
   SUM(amount) AS total_value

@@ -7,7 +7,7 @@
 | Average processing time | Mean time from initiation to completion |
 | Failed payment rate | Payments that fail final processing |
 | Rework volume | Payments requiring more than one processing attempt |
-| SLA breach rate | Payments exceeding the target processing time |
+| SLA breach rate | Payments not completed successfully within target processing time |
 | Root-cause volume | Exception count by operational reason |
 | Average processing seconds | Mean elapsed time from initiation to completion |
 
